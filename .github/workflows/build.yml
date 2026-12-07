@@ -17,6 +17,8 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -29,7 +31,6 @@ jobs:
           cd messenger
           npm install --prefix /tmp/sm peerjs@1.5.5
           cp /tmp/sm/node_modules/peerjs/dist/peerjs.min.js app/src/main/assets/
-          sdkmanager "platforms;android-35" "build-tools;34.0.0"
           gradle --no-daemon :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
